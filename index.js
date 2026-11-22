@@ -4,26 +4,52 @@ const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
-const windowsChromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+
 
 const app = express();
 app.use(express.json());
 app.use(cors());
 
 // Cliente de WhatsApp local (usa la sesión guardada para no pedir QR de nuevo)
+const windowsChromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+const renderChromePath = '/opt/render/.cache/puppeteer/chrome/linux-146.0.7680.31/chrome-linux64/chrome';
+
+function getChromeExecutablePath() {
+    if (fs.existsSync(windowsChromePath)) {
+        return windowsChromePath;
+    }
+    if (fs.existsSync(renderChromePath)) {
+        return renderChromePath;
+    }
+    const puppeteerChromeRoot = '/opt/render/.cache/puppeteer/chrome';
+    if (fs.existsSync(puppeteerChromeRoot)) {
+        const dirs = fs.readdirSync(puppeteerChromeRoot);
+        for (const dir of dirs) {
+            const candidate = path.join(puppeteerChromeRoot, dir, 'chrome-linux64', 'chrome');
+            if (fs.existsSync(candidate)) {
+                return candidate;
+            }
+        }
+    }
+    return undefined;
+}
+
+const chromeExecutablePath = getChromeExecutablePath();
+
+// Cliente de WhatsApp local (usa la sesión guardada para no pedir QR de nuevo)
 const client = new Client({
     authStrategy: new LocalAuth(),
     puppeteer: {
-    ...(fs.existsSync(windowsChromePath) ? { executablePath: windowsChromePath } : {}),
-    headless: true,
-    args: [
-        '--no-sandbox',
-        '--disable-setuid-sandbox',
-        '--disable-dev-shm-usage',
-        '--no-zygote',
-        '--single-process'
-    ]
-}
+        ...(chromeExecutablePath ? { executablePath: chromeExecutablePath } : {}),
+        headless: true,
+        args: [
+            '--no-sandbox',
+            '--disable-setuid-sandbox',
+            '--disable-dev-shm-usage',
+            '--no-zygote',
+            '--single-process'
+        ]
+    }
 });
 
 client.on('qr', (qr) => {
