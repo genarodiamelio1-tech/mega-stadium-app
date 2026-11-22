@@ -1,0 +1,1594 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Estadium | Complejo Deportivo - Rosario</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+        
+        * {
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .glass-card {
+            background: rgba(15, 23, 42, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .glass-card-interactive {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card-interactive:active {
+            transform: scale(0.98);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .stadium-bg {
+            background-image: linear-gradient(to bottom, rgba(5, 10, 20, 0.88), rgba(5, 10, 20, 0.95)), url('649224833_18110019937740557_7562567407698900404_n.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+    </style>
+</head>
+<body class="stadium-bg text-slate-100 min-h-screen flex flex-col antialiased selection:bg-green-500 selection:text-slate-950 relative overflow-x-hidden pb-20 md:pb-0">
+
+    <!-- HEADER & NAV -->
+    <header class="fixed top-0 w-full z-50 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between">
+            
+            <!-- Logo e Identidad -->
+            <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-slate-950 flex items-center justify-center overflow-hidden border border-green-500/40 shadow-lg shadow-green-500/20">
+                    <img src="832706003_18210875845363418_2817321791459132231_n(1).jpg" onerror="this.src='https://placehold.co/100x100/0f172a/22c55e?text=ME'" alt="Logo Mega Estadium" class="w-full h-full object-contain p-0.5">
+                </div>
+                <div>
+                    <span class="font-black text-base sm:text-xl tracking-tight text-white block leading-none">MEGA ESTADIUM</span>
+                    <span class="text-[9px] sm:text-[10px] font-extrabold text-green-400 tracking-[0.15em] uppercase">Rosario</span>
+                </div>
+            </div>
+
+            <!-- Navegación Escritorio -->
+            <nav class="hidden md:flex items-center gap-6 text-xs font-bold text-slate-300 uppercase tracking-wider">
+                <a href="#reservas" class="hover:text-green-400 transition-colors">Turnos</a>
+                <a href="#cumpleanos" class="hover:text-green-400 transition-colors flex items-center gap-1">🎉 Cumpleaños</a>
+                <a href="#servicios" class="hover:text-green-400 transition-colors">Servicios</a>
+                <a href="#instalaciones" class="hover:text-green-400 transition-colors">Canchas</a>
+                <a href="#resenas" class="hover:text-green-400 transition-colors">Reseñas</a>
+                <a href="#ubicacion" class="hover:text-green-400 transition-colors">Ubicación</a>
+            </nav>
+
+            <!-- Acciones -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://wa.me/543416040499?text=Hola%20Mega%20Estadium!%20Quiero%20consultar%20disponibilidad%20de%20canchas." target="_blank" class="inline-flex items-center gap-1.5 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 text-slate-950 font-black px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl transition-all shadow-lg shadow-green-500/20 text-[11px] sm:text-xs uppercase tracking-wider">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span class="hidden xs:inline">WhatsApp</span>
+                </a>
+
+                <button onclick="toggleModoJefe()" id="btnModoJefe" class="flex items-center gap-1.5 bg-slate-900 border border-amber-500/40 hover:border-amber-400 text-amber-400 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl transition-all font-bold text-[11px] sm:text-xs">
+                    <i data-lucide="shield-lock" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline" id="txtModoJefe">Modo Jefe</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 pt-20 sm:pt-24 pb-16 space-y-12 sm:space-y-16 relative z-10">
+
+        <!-- Banner Modo Admin Activado -->
+        <div id="bannerAdmin" class="hidden bg-amber-500 text-slate-950 px-4 py-3 font-bold text-xs sm:text-sm text-center shadow-xl flex flex-col sm:flex-row items-center justify-center gap-3 sticky top-18 sm:top-20 z-40">
+            <div class="flex items-center gap-2">
+                <i data-lucide="wrench" class="w-4 h-4"></i>
+                <span><strong>PANEL ADMIN:</strong> Gestión de reservas, señas y recordatorios.</span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap justify-center">
+                <button onclick="abrirModalDifusionMasiva()" class="bg-slate-950 text-amber-300 border border-amber-300 px-3 py-1 rounded-lg text-xs hover:bg-slate-900 transition-colors flex items-center gap-1 font-extrabold">
+                    <i data-lucide="megaphone" class="w-3.5 h-3.5"></i> 📢 Difusión Masiva
+                </button>
+                <button onclick="abrirModalRecordatoriosWA()" class="bg-slate-950 text-green-400 border border-green-400 px-3 py-1 rounded-lg text-xs hover:bg-slate-900 transition-colors flex items-center gap-1 font-extrabold">
+                    <i data-lucide="bell" class="w-3.5 h-3.5"></i> Recordatorios WA
+                </button>
+                <button onclick="abrirModalListaSenas()" class="bg-slate-950 text-emerald-400 border border-emerald-400 px-3 py-1 rounded-lg text-xs hover:bg-slate-900 transition-colors flex items-center gap-1 font-extrabold">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5"></i> Ver Teléfonos / Señas
+                </button>
+                <button onclick="toggleModoSeleccion()" id="btnModoSeleccion" class="bg-slate-950 text-amber-400 border border-amber-400 px-3 py-1 rounded-lg text-xs hover:bg-slate-900 transition-colors flex items-center gap-1">
+                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> <span id="txtModoSeleccion">Borrado Múltiple</span>
+                </button>
+                <button onclick="abrirModalReglaSemanal()" class="bg-slate-950 text-amber-400 border border-amber-400 px-3 py-1 rounded-lg text-xs hover:bg-slate-900 transition-colors flex items-center gap-1">
+                    <i data-lucide="calendar-range" class="w-3.5 h-3.5"></i> Regla Semanal
+                </button>
+                <button onclick="toggleModoJefe()" class="bg-slate-950 text-white px-3 py-1 rounded-lg text-xs hover:bg-slate-800 transition-colors">Salir</button>
+            </div>
+        </div>
+
+        <!-- Barra flotante para confirmar borrado masivo -->
+        <div id="barraBorradoMasivo" class="hidden fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-red-600 text-white px-5 py-3 rounded-2xl shadow-2xl border border-red-400 flex items-center gap-3 animate-bounce max-w-[90vw] text-center">
+            <span class="text-xs font-black uppercase tracking-wider" id="txtContadorSeleccion">0 seleccionados</span>
+            <div class="flex gap-2">
+                <button onclick="ejecutarBorradoMasivo()" class="bg-slate-950 text-white px-3 py-1.5 rounded-xl text-xs font-black">Borrar</button>
+                <button onclick="toggleModoSeleccion()" class="bg-white/20 text-white px-2.5 py-1.5 rounded-xl text-xs font-bold">X</button>
+            </div>
+        </div>
+
+        <!-- HERO BANNER -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2">
+            <div class="relative rounded-3xl overflow-hidden border border-white/10 glass-card p-6 sm:p-12 md:p-14 shadow-2xl flex flex-col justify-end min-h-[380px] sm:min-h-[440px]">
+                <div class="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent z-10"></div>
+                <img src="639517566_18565234114004692_6098177634728184106_n.jpg" onerror="this.src='https://placehold.co/1200x600/050a14/ffffff?text=Cancha+Mega+Estadium'" alt="Cancha Mega Estadium" class="absolute inset-0 w-full h-full object-cover opacity-60">
+
+                <div class="relative z-20 max-w-2xl space-y-4 sm:space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/15 border border-green-500/30 text-green-400 text-[10px] sm:text-xs font-black uppercase tracking-widest">
+                        <span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span>
+                        Canchas Sintéticas Pro • Rosario
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-tight">
+                        Armá tu Partido.<br><span class="text-green-400">Jugá en Mega Estadium.</span>
+                    </h1>
+
+                    <p class="text-slate-300 text-xs sm:text-base font-medium leading-relaxed">
+                        Césped sintético de alta calidad, estacionamiento privado, vestuarios con agua caliente y quincho para torneos y cumpleaños.
+                    </p>
+
+                    <div class="pt-1 flex flex-wrap gap-2 sm:gap-3 text-[11px] sm:text-xs font-extrabold text-slate-200">
+                        <span class="flex items-center gap-1.5 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-white/10"><i data-lucide="car" class="w-3.5 h-3.5 text-green-400"></i> Estacionamiento</span>
+                        <span class="flex items-center gap-1.5 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-white/10"><i data-lucide="shower-head" class="w-3.5 h-3.5 text-green-400"></i> Vestuarios</span>
+                        <span class="flex items-center gap-1.5 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-white/10"><i data-lucide="flame" class="w-3.5 h-3.5 text-green-400"></i> Parrillero y Quincho</span>
+                        <span class="flex items-center gap-1.5 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-white/10"><i data-lucide="party-popper" class="w-3.5 h-3.5 text-green-400"></i> Cumpleaños</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICIOS COMPLETOS -->
+        <section id="servicios" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2 mb-8">
+                <span class="text-xs font-extrabold text-green-400 uppercase tracking-widest">Comodidades de Primer Nivel</span>
+                <h2 class="text-3xl font-black text-white">Nuestros Servicios</h2>
+                <p class="text-slate-400 text-xs sm:text-sm">Todo lo que necesitás para disfrutar antes, durante y después del partido.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <!-- Estacionamiento -->
+                <div class="glass-card-interactive rounded-2xl sm:rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-green-500/20 text-green-400 flex items-center justify-center font-black">
+                        <i data-lucide="car" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base sm:text-lg">Estacionamiento Privado</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Amplio predio interno dentro del complejo para dejar autos y motos con total seguridad.</p>
+                </div>
+
+                <!-- Vestuarios -->
+                <div class="glass-card-interactive rounded-2xl sm:rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-green-500/20 text-green-400 flex items-center justify-center font-black">
+                        <i data-lucide="shower-head" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base sm:text-lg">Vestuarios Equipados</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Instalaciones sanitarias cómodas con duchas y agua caliente permanente para cambiarse.</p>
+                </div>
+
+                <!-- Parrillero y Quincho -->
+                <div class="glass-card-interactive rounded-2xl sm:rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-green-500/20 text-green-400 flex items-center justify-center font-black">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base sm:text-lg">Parrillero y Quincho</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Espacio ideal para el tercer tiempo, armar un buen asado y compartir con amigos o familia.</p>
+                </div>
+
+                <!-- Tribunas / Torneos -->
+                <div class="glass-card-interactive rounded-2xl sm:rounded-3xl p-5 sm:p-6 space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-green-500/20 text-green-400 flex items-center justify-center font-black">
+                        <i data-lucide="trophy" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="font-bold text-white text-base sm:text-lg">Tribunas & Torneos</h3>
+                    <p class="text-xs text-slate-400 leading-relaxed">Bancos de suplentes, tribunas laterales y organización de campeonatos relámpago.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUMPLEAÑOS Y EVENTOS -->
+        <section id="cumpleanos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-12 border border-green-500/30 space-y-6 shadow-2xl relative overflow-hidden">
+                <div class="absolute -right-20 -bottom-20 w-96 h-96 bg-green-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-white/10 pb-6">
+                    <div class="space-y-1.5">
+                        <span class="text-[10px] sm:text-xs font-black text-green-400 uppercase tracking-widest bg-green-500/10 px-3 py-1 rounded-full border border-green-500/20 inline-block">Festejos & Cumpleaños</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+                            <i data-lucide="party-popper" class="text-green-400 w-7 h-7"></i> Festejá tu Cumple en Mega Estadium
+                        </h2>
+                        <p class="text-slate-300 text-xs sm:text-sm max-w-2xl">
+                            Alquilá canchas junto al salón decorado con pizarras tácticas, quincho y parrilla.
+                        </p>
+                    </div>
+                    <a href="https://wa.me/543416040499?text=Hola%20Mega%20Estadium!%20Quiero%20consultar%20disponibilidad%20para%20festejar%20un%20cumpleaños." target="_blank" class="w-full md:w-auto bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-400 text-slate-950 font-black px-5 py-3 rounded-2xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-green-500/25 flex items-center justify-center gap-2">
+                        <i data-lucide="calendar-check" class="w-4 h-4"></i> Consultar Cumpleaños
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+                    <div class="rounded-2xl overflow-hidden border border-white/10 h-60 lg:h-64 shadow-xl relative group">
+                        <img src="649224188_18121431250597388_231629319160711125_n.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/22c55e?text=Cumplea%C3%B1os+Mega+Estadium'" alt="Cumpleaños en Mega Estadium" class="w-full h-full object-cover">
+                        <span class="absolute bottom-3 left-3 text-[11px] font-bold bg-slate-950/90 px-3 py-1.5 rounded-xl border border-white/10 text-green-400 flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Servando Bayo 2480
+                        </span>
+                    </div>
+
+                    <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        <div class="glass-card-interactive rounded-2xl p-4 space-y-1.5">
+                            <h3 class="font-bold text-white text-xs sm:text-sm">⚽ Cancha Exclusiva</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Turnos extendidos para picaditos y campeonatos con amigos.</p>
+                        </div>
+                        <div class="glass-card-interactive rounded-2xl p-4 space-y-1.5">
+                            <h3 class="font-bold text-white text-xs sm:text-sm">📋 Salón Temático</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Espacio ambientado con murales tácticos de fútbol.</p>
+                        </div>
+                        <div class="glass-card-interactive rounded-2xl p-4 space-y-1.5">
+                            <h3 class="font-bold text-white text-xs sm:text-sm">🥩 Parrillero y Quincho</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Zona acondicionada para asados, hamburguesas y brindis.</p>
+                        </div>
+                        <div class="glass-card-interactive rounded-2xl p-4 space-y-1.5">
+                            <h3 class="font-bold text-white text-xs sm:text-sm">🚗 Comodidad Total</h3>
+                            <p class="text-[11px] sm:text-xs text-slate-400">Estacionamiento propio y vestuarios para invitados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRILLA DE RESERVA DE TURNOS EN VIVO -->
+        <section id="reservas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl border border-white/10 p-5 sm:p-10 space-y-6 shadow-2xl">
+                
+                <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-white/10 pb-5">
+                    <div>
+                        <span class="text-[10px] sm:text-xs font-black text-green-400 uppercase tracking-widest">Disponibilidad en Vivo</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+                            <i data-lucide="calendar-days" class="text-green-400 w-7 h-7"></i> Grilla de Turnos
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-2 bg-slate-950 px-3 py-2 rounded-xl border border-white/10 text-[11px] font-bold text-slate-300">
+                            <span class="w-2.5 h-2.5 rounded-full bg-green-500"></span> Libre
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 ml-1"></span> Señado ($5.000)
+                            <span class="w-2.5 h-2.5 rounded-full bg-red-500 ml-1"></span> Ocupado
+                        </div>
+
+                        <div class="flex items-center gap-2 bg-slate-950 px-3 py-2 rounded-xl border border-green-500/40">
+                            <i data-lucide="calendar" class="w-4 h-4 text-green-400"></i>
+                            <input type="date" id="datePicker" onchange="cambiarFechaManual(this.value)" class="bg-transparent text-white text-xs font-black focus:outline-none cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SELECTOR RÁPIDO DÍAS (CARRUSEL TÁCTIL MÓVIL) -->
+                <div class="space-y-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Seleccionar Día (Próximos 7 días):</span>
+                    <div id="carruselDias" class="flex sm:grid sm:grid-cols-4 md:grid-cols-7 gap-2 overflow-x-auto pb-2 no-scrollbar">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+
+                <!-- Filtros de Cancha -->
+                <div class="flex gap-2 overflow-x-auto pb-1 no-scrollbar pt-1">
+                    <button onclick="filtrarCancha('TODAS')" id="btn-todas" class="px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider bg-green-500 text-slate-950 shadow-md whitespace-nowrap">Todas (5 Canchas)</button>
+                    <button onclick="filtrarCancha('F5')" id="btn-f5" class="px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider bg-slate-900 text-slate-300 border border-white/10 whitespace-nowrap">⚽ Fútbol 5 (Canchas 1 y 2)</button>
+                    <button onclick="filtrarCancha('F7')" id="btn-f7" class="px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider bg-slate-900 text-slate-300 border border-white/10 whitespace-nowrap">⚽ Fútbol 7 (Canchas 1 y 2)</button>
+                    <button onclick="filtrarCancha('F8')" id="btn-f8" class="px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider bg-slate-900 text-slate-300 border border-white/10 whitespace-nowrap">⚽ Fútbol 8</button>
+                </div>
+
+                <!-- Contenedor dinámico de Turnos -->
+                <div id="contenedorCanchas" class="grid grid-cols-1 gap-6 pt-2">
+                    <!-- Renderizado por JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- RESEÑAS -->
+        <section id="resenas" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-12 border border-white/10 space-y-6 shadow-2xl">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-white/10 pb-5">
+                    <div>
+                        <span class="text-[10px] sm:text-xs font-extrabold text-green-400 uppercase tracking-widest">Equipos y Experiencias</span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2">
+                            <i data-lucide="trophy" class="text-green-400 w-6 h-6"></i> Comentarios de Jugadores
+                        </h2>
+                    </div>
+                    <div class="bg-slate-950 px-3.5 py-1.5 rounded-xl border border-white/10 text-xs font-bold text-slate-300">
+                        <span class="text-amber-400 font-black">4.9 ★</span> Torneo Nocturno
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-5 rounded-2xl sm:rounded-3xl overflow-hidden border border-white/10 glass-card p-2.5 shadow-xl">
+                        <div class="relative h-64 sm:h-72 rounded-2xl overflow-hidden">
+                            <img src="642121645_18102597568896067_4912010493707182239_n.jpg" onerror="this.src='https://placehold.co/600x400/0f172a/22c55e?text=Torneo+Mega+Estadium'" alt="Equipo La Chamuya" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4">
+                                <span class="text-[9px] font-extrabold text-green-400 uppercase tracking-widest bg-slate-950/85 px-2 py-1 rounded border border-green-500/30">Torneo Verano</span>
+                                <h4 class="text-base sm:text-lg font-black text-white mt-1">Equipo "La Chamuya"</h4>
+                                <p class="text-[11px] text-slate-300">Campeonas en Mega Estadium</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="contenedorResenas">
+                            <div class="glass-card-interactive rounded-2xl p-4 space-y-2.5 flex flex-col justify-between">
+                                <p class="text-slate-300 text-xs italic">"Hermoso torneo jugamos. La cancha impecable, los vestuarios excelentes y el parrillero de diez. ¡Vamos La Chamuya!"</p>
+                                <div class="flex items-center gap-2.5 pt-2 border-t border-white/5">
+                                    <div class="w-7 h-7 rounded-full bg-green-500/20 text-green-400 font-black flex items-center justify-center text-[11px]">LC</div>
+                                    <div>
+                                        <h4 class="text-[11px] font-bold text-white">La Chamuya F.C.</h4>
+                                        <span class="text-[9px] text-green-400">Jugadoras Verificadas</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="glass-card-interactive rounded-2xl p-4 space-y-2.5 flex flex-col justify-between">
+                                <p class="text-slate-300 text-xs italic">"Las luces de noche son tremendas y el pasto sintético está muy bien cuidado."</p>
+                                <div class="flex items-center gap-2.5 pt-2 border-t border-white/5">
+                                    <div class="w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 font-black flex items-center justify-center text-[11px]">LG</div>
+                                    <div>
+                                        <h4 class="text-[11px] font-bold text-white">Lucas Gómez</h4>
+                                        <span class="text-[9px] text-green-400">Jugador F7</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-4 border border-white/10 space-y-2.5">
+                            <h3 class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+                                <i data-lucide="message-square" class="w-3.5 h-3.5 text-green-400"></i> Dejá tu opinión
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <input type="text" id="nombreResena" placeholder="Tu Nombre o Equipo" class="bg-slate-950 border border-white/10 text-white px-3 py-2 rounded-xl text-xs focus:outline-none focus:border-green-400">
+                                <button onclick="agregarResena()" class="bg-green-500 hover:bg-green-400 text-slate-950 font-black py-2 rounded-xl text-xs uppercase tracking-wider transition-all">
+                                    Publicar
+                                </button>
+                            </div>
+                            <textarea id="textoResena" rows="2" placeholder="¿Qué tal estuvo el partido?" class="w-full bg-slate-950 border border-white/10 text-white px-3 py-2 rounded-xl text-xs focus:outline-none focus:border-green-400 resize-none"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UBICACIÓN -->
+        <section id="ubicacion" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white/10 space-y-5">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-white/10 pb-4">
+                    <div>
+                        <span class="text-[10px] sm:text-xs font-extrabold text-green-400 uppercase tracking-widest">Ubicación</span>
+                        <h2 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
+                            <i data-lucide="map-pin" class="text-green-400 w-5 h-5"></i> Servando Bayo 2480, Rosario
+                        </h2>
+                    </div>
+                    <a href="https://maps.google.com/?q=Servando+Bayo+2480,+Rosario" target="_blank" class="bg-slate-900 border border-white/10 text-slate-200 px-3.5 py-2 rounded-xl text-xs font-bold hover:border-green-400 flex items-center gap-1.5 transition-all">
+                        <i data-lucide="navigation" class="w-3.5 h-3.5 text-green-400"></i> Google Maps
+                    </a>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-white/10 h-64 sm:h-80 w-full shadow-xl">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3348.156828553641!2d-60.6725!3d-32.9461!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b7ab1828000001%3A0x1!2sServando+Bayo+2480%2C%20S2008%20Rosario%2C%20Santa+Fe!5e0!3m2!1ses!2sar!4v1700000000000!5m2!1ses!2sar" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BARRA NAVEGACIÓN INFERIOR MÓVIL (BOTTOM DOCK) -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full z-40 glass-card border-t border-white/10 px-4 py-2.5 flex items-center justify-around bg-slate-950/95 backdrop-blur-lg">
+        <a href="#reservas" class="flex flex-col items-center gap-1 text-slate-400 hover:text-green-400 text-[10px] font-bold">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+            <span>Turnos</span>
+        </a>
+        <a href="#cumpleanos" class="flex flex-col items-center gap-1 text-slate-400 hover:text-green-400 text-[10px] font-bold">
+            <i data-lucide="party-popper" class="w-5 h-5"></i>
+            <span>Cumples</span>
+        </a>
+        <a href="#servicios" class="flex flex-col items-center gap-1 text-slate-400 hover:text-green-400 text-[10px] font-bold">
+            <i data-lucide="grid" class="w-5 h-5"></i>
+            <span>Servicios</span>
+        </a>
+        <a href="https://wa.me/543416040499?text=Hola%20Mega%20Estadium!" target="_blank" class="flex flex-col items-center gap-1 text-green-400 text-[10px] font-black">
+            <div class="w-9 h-9 rounded-full bg-green-500 text-slate-950 flex items-center justify-center shadow-md shadow-green-500/30 -mt-3 border-2 border-slate-950">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </div>
+            <span>WhatsApp</span>
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 glass-card relative z-10 py-6 mb-14 md:mb-0">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
+            <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-xl bg-slate-950 flex items-center justify-center font-black text-green-400 text-[10px] overflow-hidden border border-green-500/30">
+                    <img src="832706003_18210875845363418_2817321791459132231_n(1).jpg" onerror="this.src='https://placehold.co/100x100/0f172a/22c55e?text=ME'" alt="Logo Mega Estadium" class="w-full h-full object-contain p-0.5">
+                </div>
+                <span class="text-[11px] font-bold text-slate-300">Mega Estadium Complejo Deportivo © 2026. Rosario.</span>
+            </div>
+            <div class="text-[11px] text-slate-400 font-semibold">
+                Servando Bayo 2480 • Tel: 341 6040499
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL GENERAL (RESERVA Y PAGO DE SEÑA $5.000) -->
+    <div id="modalReserva" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card max-w-lg w-full rounded-3xl border border-white/15 p-5 sm:p-7 space-y-4 relative shadow-2xl my-auto">
+            <button onclick="cerrarModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+
+            <!-- VISTA CLIENTE -->
+            <div id="vistaModalCliente" class="space-y-4">
+                <div>
+                    <span class="text-[10px] font-black text-green-400 uppercase tracking-widest px-2.5 py-1 bg-green-500/10 rounded-full border border-green-500/20 inline-block mb-1">Reserva de Turno</span>
+                    <h3 id="modalTitulo" class="text-xl font-black text-white">Reservar Turno</h3>
+                    <p id="modalDetalle" class="text-xs text-slate-300 mt-1"></p>
+                </div>
+
+                <!-- FORMULARIO CLIENTE OBLIGATORIO -->
+                <div class="space-y-3 pt-1 border-t border-white/10">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1 uppercase tracking-wider">Tu Nombre y Apellido *</label>
+                        <input type="text" id="nombreCliente" placeholder="Ej: Lionel Messi" class="w-full bg-slate-950 border border-white/15 text-white px-4 py-2.5 rounded-xl text-xs focus:outline-none focus:border-green-400 font-semibold">
+                    </div>
+
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1 uppercase tracking-wider">Teléfono / Celular WhatsApp *</label>
+                        <input type="tel" id="telefonoCliente" placeholder="Ej: 3416040499" class="w-full bg-slate-950 border border-white/15 text-white px-4 py-2.5 rounded-xl text-xs focus:outline-none focus:border-green-400 font-semibold">
+                    </div>
+
+                    <div class="space-y-2 pt-2">
+                        <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider">¿Cómo deseas confirmar tu reserva?</label>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <button type="button" onclick="seleccionarOpcionPago('SENA')" id="btnOpSena" class="p-3 rounded-2xl border border-green-500/50 bg-green-500/10 text-left hover:bg-green-500/20 transition-all cursor-pointer">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="wallet" class="w-4 h-4 text-green-400"></i>
+                                    <span class="text-xs font-black text-white">Pagar Seña ($5.000)</span>
+                                </div>
+                                <span class="text-[10px] text-slate-400 block mt-1">Mercado Pago / Transferencia</span>
+                            </button>
+
+                            <button type="button" onclick="seleccionarOpcionPago('DIRECTO')" id="btnOpDirecto" class="p-3 rounded-2xl border border-white/10 bg-slate-900 text-left hover:bg-slate-800 transition-all cursor-pointer">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
+                                    <span class="text-xs font-bold text-white">Solo WhatsApp</span>
+                                </div>
+                                <span class="text-[10px] text-slate-400 block mt-1">Coordinar con la cancha</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- DATOS DE SEÑA MP / TRANSFERENCIA -->
+                    <div id="bloquePagoSena" class="bg-slate-950/90 border border-green-500/30 rounded-2xl p-4 space-y-3 mt-3">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-2">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="credit-card" class="w-4 h-4 text-green-400"></i>
+                                <span class="text-xs font-black text-white">Datos de Pago de Seña</span>
+                            </div>
+                            <span class="text-xs font-black text-green-400 bg-green-500/10 px-2 py-0.5 rounded-full border border-green-500/20">$5.000 ARS</span>
+                        </div>
+
+                        <div class="space-y-1 text-xs">
+                            <p class="text-slate-300 text-[11px]">Podés pagar desde <strong>Mercado Pago, Naranja X</strong> o cualquier banco:</p>
+                            
+                            <div class="bg-slate-900 p-2.5 rounded-xl border border-white/10 flex items-center justify-between mt-2">
+                                <div>
+                                    <span class="text-[10px] text-slate-400 uppercase font-extrabold block">Alias Mercado Pago</span>
+                                    <strong id="aliasCBU" class="text-green-400 font-mono text-xs">MEGA.ESTADIUM.MP</strong>
+                                </div>
+                                <button onclick="copiarAlias()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] px-2.5 py-1.5 rounded-lg border border-white/10 font-bold flex items-center gap-1">
+                                    <i data-lucide="copy" class="w-3 h-3"></i> <span id="txtCopiar">Copiar</span>
+                                </button>
+                            </div>
+
+                            <div class="text-[10px] text-slate-400 pt-1 space-y-0.5">
+                                <p>• Titular: Mega Estadium Complejo Deportivo</p>
+                                <p>• Transferencias, Mercado Pago, Naranja X y Tarjetas</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-300 mb-1 uppercase tracking-wider">Medio de Pago Utilizado</label>
+                            <select id="medioPagoCliente" class="w-full bg-slate-900 border border-white/15 text-white px-3 py-2 rounded-xl text-xs focus:outline-none focus:border-green-400 font-bold">
+                                <option value="Mercado Pago">Mercado Pago</option>
+                                <option value="Naranja X">Naranja X</option>
+                                <option value="Transferencia CBU/CVU">Transferencia Bancaria</option>
+                                <option value="Efectivo en Cancha">Efectivo en Cancha</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button onclick="confirmarReservaWA()" class="w-full bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-400 text-slate-950 font-black py-3.5 rounded-xl shadow-lg shadow-green-500/25 flex items-center justify-center gap-2 text-xs uppercase tracking-wider">
+                            <i data-lucide="send" class="w-4 h-4"></i> Confirmar & Enviar por WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA ADMIN -->
+            <div id="vistaModalAdmin" class="space-y-4 hidden">
+                <div>
+                    <span class="text-[10px] font-black text-amber-400 uppercase tracking-widest px-2.5 py-1 bg-amber-500/10 rounded-full border border-amber-500/20 inline-block mb-1">Panel Jefe</span>
+                    <h3 id="modalAdminTitulo" class="text-lg sm:text-xl font-black text-white">Modificar Turno</h3>
+                    <p id="modalAdminDetalle" class="text-xs text-slate-400 mt-1"></p>
+                </div>
+                <div class="space-y-3 pt-1">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1 uppercase tracking-wider">Estado</label>
+                        <select id="selectEstadoAdmin" class="w-full bg-slate-950 border border-white/15 text-white px-4 py-3 rounded-xl text-xs focus:outline-none focus:border-amber-400 font-bold">
+                            <option value="libre">🟢 Libre / Disponible</option>
+                            <option value="senado">🟡 Señado ($5.000)</option>
+                            <option value="ocupado">🔴 Ocupado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1 uppercase tracking-wider">Nombre del Cliente</label>
+                        <input type="text" id="nombreAdmin" placeholder="Ej: Juan Pérez" class="w-full bg-slate-950 border border-white/15 text-white px-4 py-3 rounded-xl text-xs focus:outline-none focus:border-amber-400 font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1 uppercase tracking-wider">Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefonoAdmin" placeholder="Ej: 3416040499" class="w-full bg-slate-950 border border-white/15 text-white px-4 py-3 rounded-xl text-xs focus:outline-none focus:border-amber-400 font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-300 mb-1 uppercase tracking-wider">Precio Total Turno</label>
+                        <input type="text" id="precioAdmin" class="w-full bg-slate-950 border border-white/15 text-white px-4 py-3 rounded-xl text-xs focus:outline-none focus:border-amber-400 font-bold">
+                    </div>
+                    <div class="flex gap-2 pt-2">
+                        <button onclick="guardarCambioAdmin()" class="flex-1 bg-amber-500 text-slate-950 font-black py-3 rounded-xl flex items-center justify-center gap-2 text-xs uppercase tracking-wider">
+                            <i data-lucide="save" class="w-4 h-4"></i> Guardar
+                        </button>
+                        <button onclick="eliminarHoraAdmin()" class="bg-red-500/20 text-red-400 border border-red-500/40 px-4 py-3 rounded-xl flex items-center justify-center">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DIFUSIÓN MASIVA WHATSAPP (CONECTADO A NODE.JS LOCAL) -->
+    <div id="modalDifusionMasiva" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card max-w-2xl w-full rounded-3xl border border-amber-500/40 p-6 sm:p-7 space-y-4 relative shadow-2xl my-auto">
+            <button onclick="cerrarModalDifusionMasiva()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div>
+                <span class="text-[10px] font-black text-amber-400 uppercase tracking-widest px-2.5 py-1 bg-amber-500/10 rounded-full border border-amber-500/20 inline-block mb-1">Modo Jefe • Difusión Automática</span>
+                <h3 class="text-xl font-black text-white flex items-center gap-2">
+                    <i data-lucide="megaphone" class="w-5 h-5 text-amber-400"></i> Enviar Aviso a Todos los Contactos con 1 Clic
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">El sistema enviará el mensaje en segundo plano a toda la base de clientes conectada.</p>
+            </div>
+
+            <div class="space-y-2">
+                <label class="block text-[11px] font-bold text-slate-300 uppercase tracking-wider">Mensaje a enviar:</label>
+                <textarea id="textoDifusionMasiva" rows="3" class="w-full bg-slate-950 border border-white/15 text-white px-4 py-3 rounded-xl text-xs focus:outline-none focus:border-amber-400 font-medium resize-none">Hola, buenas tardes! Informamos que la Cancha Fútbol 5 N° 1 quedó desocupada hoy a las 14:00 hs. ¿Quién se la queda? ⚽🔥</textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                <button onclick="enviarATodosEnCascada()" class="flex-1 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 text-slate-950 font-black py-3.5 px-4 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i> 🚀 Enviar Masivo Automático con 1 Botón
+                </button>
+            </div>
+
+            <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-2.5 text-[11px] text-amber-200 flex items-start gap-2">
+                <i data-lucide="info" class="w-4 h-4 shrink-0 mt-0.5 text-amber-400"></i>
+                <span><strong>Aviso:</strong> Asegurate de que el servidor local de Node.js (`node index.js`) esté encendido en la terminal para que los mensajes salgan de inmediato.</span>
+            </div>
+
+            <div id="listaContactosDifusion" class="max-h-60 overflow-y-auto space-y-2 pr-1 no-scrollbar border-t border-white/10 pt-3">
+                <!-- Se llena dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL RECORDATORIOS RÁPIDOS WHATSAPP (SOLO ADMIN) -->
+    <div id="modalRecordatoriosWA" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card max-w-2xl w-full rounded-3xl border border-green-500/40 p-6 sm:p-7 space-y-4 relative shadow-2xl my-auto">
+            <button onclick="cerrarModalRecordatoriosWA()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div>
+                <span class="text-[10px] font-black text-green-400 uppercase tracking-widest px-2.5 py-1 bg-green-500/10 rounded-full border border-green-500/20 inline-block mb-1">Módulo de Notificación</span>
+                <h3 class="text-xl font-black text-white flex items-center gap-2">
+                    <i data-lucide="bell" class="w-5 h-5 text-green-400"></i> Recordatorios de Canchas del Día
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">Envío directo de avisos por WhatsApp a los clientes con reservas para hoy.</p>
+            </div>
+
+            <div id="contenedorRecordatoriosWA" class="max-h-96 overflow-y-auto space-y-2.5 pr-1 no-scrollbar">
+                <!-- Se llena dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL HISTORIAL DE SEÑAS Y TELÉFONOS (SOLO ADMIN) -->
+    <div id="modalListaSenas" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="glass-card max-w-2xl w-full rounded-3xl border border-emerald-500/30 p-6 sm:p-7 space-y-4 relative shadow-2xl my-auto">
+            <button onclick="cerrarModalListaSenas()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div>
+                <span class="text-[10px] font-black text-emerald-400 uppercase tracking-widest px-2.5 py-1 bg-emerald-500/10 rounded-full border border-emerald-500/20 inline-block mb-1">Registro de Clientes</span>
+                <h3 class="text-xl font-black text-white flex items-center gap-2">
+                    <i data-lucide="phone" class="w-5 h-5 text-emerald-400"></i> Contactos y Última Reserva Guardada
+                </h3>
+                <p class="text-xs text-slate-400 mt-0.5">Listado de clientes únicos (sin teléfonos repetidos).</p>
+            </div>
+
+            <div id="contenedorTablaSenas" class="max-h-96 overflow-y-auto space-y-2 pr-1 no-scrollbar">
+                <!-- Se llena dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL REGLA SEMANAL -->
+    <div id="modalReglaSemana" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="glass-card max-w-md w-full rounded-3xl border border-white/15 p-6 sm:p-7 space-y-4 relative shadow-2xl">
+            <button onclick="cerrarModalReglaSemanal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-slate-900 border border-white/10 flex items-center justify-center text-slate-400 hover:text-white">
+                <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+            <div>
+                <span class="text-[10px] font-black text-amber-400 uppercase tracking-widest px-2.5 py-1 bg-amber-500/10 rounded-full border border-amber-500/20 inline-block mb-1">Masivo</span>
+                <h3 class="text-lg sm:text-xl font-black text-white">Aplicar a Días de la Semana</h3>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1 uppercase tracking-wider">Día</label>
+                    <select id="selectDiaSemana" class="w-full bg-slate-950 border border-white/15 text-white px-4 py-3 rounded-xl text-xs font-bold">
+                        <option value="1">Lunes</option>
+                        <option value="2">Martes</option>
+                        <option value="3">Miércoles</option>
+                        <option value="4">Jueves</option>
+                        <option value="5">Viernes</option>
+                        <option value="6">Sábados</option>
+                        <option value="0">Domingos</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1 uppercase tracking-wider">Acción</label>
+                    <select id="selectAccionSemana" class="w-full bg-slate-950 border border-white/15 text-white px-4 py-3 rounded-xl text-xs font-bold">
+                        <option value="agregar">➕ Agregar horario</option>
+                        <option value="eliminar">❌ Eliminar horario</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-300 mb-1 uppercase tracking-wider">Hora (HH:MM)</label>
+                    <input type="text" id="inputHoraSemana" placeholder="Ej: 23:00" class="w-full bg-slate-950 border border-white/15 text-white px-4 py-3 rounded-xl text-xs font-bold">
+                </div>
+                <button onclick="ejecutarReglaSemanal()" class="w-full bg-amber-500 text-slate-950 font-black py-3.5 rounded-xl text-xs uppercase tracking-wider">
+                    Aplicar Regla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const WHATSAPP_NUM = "3416040499";
+        const PIN_JEFE = "1234";
+
+        let esModoJefe = false;
+        let modoSeleccionActivo = false;
+        let horariosSeleccionadosParaBorrar = new Set();
+        let fechaSeleccionada = "";
+        let filtroCanchaActual = "TODAS";
+        let turnoSeleccionado = {};
+        let tipoPagoSeleccionado = "SENA"; // 'SENA' o 'DIRECTO'
+
+        // Definición de las 5 canchas del complejo (2 de F5, 2 de F7, 1 de F8)
+        const LISTA_CANCHAS = [
+            { id: "cancha_f5_1", nombre: "Cancha Fútbol 5 - N° 1", categoria: "F5", desc: "Fútbol 5 sintético rápido (Cancha 1)" },
+            { id: "cancha_f5_2", nombre: "Cancha Fútbol 5 - N° 2", categoria: "F5", desc: "Fútbol 5 sintético rápido (Cancha 2)" },
+            { id: "cancha_f7_1", nombre: "Cancha Fútbol 7 - N° 1", categoria: "F7", desc: "Fútbol 7 superficie amplia (Cancha 1)" },
+            { id: "cancha_f7_2", nombre: "Cancha Fútbol 7 - N° 2", categoria: "F7", desc: "Fútbol 7 superficie amplia (Cancha 2)" },
+            { id: "cancha_f8",   nombre: "Cancha Fútbol 8",        categoria: "F8", desc: "Campo principal dimensión pro" }
+        ];
+
+        const horariosDefault = [
+            { id: "13", hora: "13:00", precio: "$18.000" },
+            { id: "14", hora: "14:00", precio: "$18.000" },
+            { id: "15", hora: "15:00", precio: "$18.000" },
+            { id: "16", hora: "16:00", precio: "$18.000" },
+            { id: "17", hora: "17:00", precio: "$18.000" },
+            { id: "18", hora: "18:00", precio: "$22.000" },
+            { id: "19", hora: "19:00", precio: "$28.000" },
+            { id: "20", hora: "20:00", precio: "$32.000" },
+            { id: "21", hora: "21:00", precio: "$32.000" },
+            { id: "22", hora: "22:00", precio: "$28.000" },
+            { id: "23", hora: "23:00", precio: "$22.000" }
+        ];
+
+        function obtenerDatosStorage() {
+            const data = localStorage.getItem('mega_estadium_turnos');
+            if (data) {
+                try { return JSON.parse(data); } catch(e) { return {}; }
+            }
+            return {};
+        }
+
+        function guardarDatosStorage(datos) {
+            localStorage.setItem('mega_estadium_turnos', JSON.stringify(datos));
+        }
+
+        function obtenerHistorialSenas() {
+            const data = localStorage.getItem('mega_estadium_senas');
+            if (data) {
+                try { return JSON.parse(data); } catch(e) { return []; }
+            }
+            return [];
+        }
+
+        function guardarHistorialSenas(lista) {
+            localStorage.setItem('mega_estadium_senas', JSON.stringify(lista));
+        }
+
+        // Obtiene todos los contactos únicos guardados tanto en el historial de señas como en los turnos cargados
+        function obtenerTodosLosContactosUnicos() {
+            const telefonosVistos = new Set();
+            const contactosUnicos = [];
+
+            const listaSenas = obtenerHistorialSenas();
+            listaSenas.forEach(item => {
+                let telLimpio = (item.telefono || '').replace(/\D/g, '');
+                if (telLimpio.length >= 7 && !telefonosVistos.has(telLimpio)) {
+                    telefonosVistos.add(telLimpio);
+                    // Asegurar prefijo internacional 549 para Argentina si no lo tiene
+                    if (!telLimpio.startsWith('54')) {
+                        telLimpio = '549' + telLimpio;
+                    } else if (telLimpio.startsWith('54') && !telLimpio.startsWith('549')) {
+                        telLimpio = '549' + telLimpio.substring(2);
+                    }
+                    contactosUnicos.push({
+                        nombre: item.nombre || 'Cliente',
+                        telefono: telLimpio,
+                        telefonoOriginal: item.telefono
+                    });
+                }
+            });
+
+            const storageData = obtenerDatosStorage();
+            Object.values(storageData).forEach(slot => {
+                if (slot && typeof slot === 'object' && slot.clienteTelefono) {
+                    let telLimpio = String(slot.clienteTelefono).replace(/\D/g, '');
+                    if (telLimpio.length >= 7 && !telefonosVistos.has(telLimpio)) {
+                        telefonosVistos.add(telLimpio);
+                        if (!telLimpio.startsWith('54')) {
+                            telLimpio = '549' + telLimpio;
+                        } else if (telLimpio.startsWith('54') && !telLimpio.startsWith('549')) {
+                            telLimpio = '549' + telLimpio.substring(2);
+                        }
+                        contactosUnicos.push({
+                            nombre: slot.clienteNombre || 'Cliente',
+                            telefono: telLimpio,
+                            telefonoOriginal: slot.clienteTelefono
+                        });
+                    }
+                }
+            });
+
+            return contactosUnicos;
+        }
+
+        function inicializarFechas() {
+            const hoy = new Date();
+            const yyyy = hoy.getFullYear();
+            const mm = String(hoy.getMonth() + 1).padStart(2, '0');
+            const dd = String(hoy.getDate()).padStart(2, '0');
+            fechaSeleccionada = `${yyyy}-${mm}-${dd}`;
+            
+            const picker = document.getElementById('datePicker');
+            if(picker) {
+                picker.value = fechaSeleccionada;
+                picker.min = fechaSeleccionada;
+            }
+
+            renderizarCarruselDias();
+            renderizarTurnos();
+        }
+
+        function renderizarCarruselDias() {
+            const carrusel = document.getElementById('carruselDias');
+            if(!carrusel) return;
+
+            const diasSemanaNombres = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            let html = '';
+
+            const hoy = new Date();
+            for(let i = 0; i < 7; i++) {
+                const d = new Date(hoy);
+                d.setDate(hoy.getDate() + i);
+
+                const yyyy = d.getFullYear();
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                const dayStr = String(d.getDate()).padStart(2, '0');
+                const fechaStr = `${yyyy}-${mm}-${dayStr}`;
+
+                const nombreDia = i === 0 ? 'Hoy' : diasSemanaNombres[d.getDay()];
+                const mesDia = `${dayStr}/${mm}`;
+                const esActivo = fechaSeleccionada === fechaStr;
+
+                html += `
+                    <button onclick="cambiarFecha('${fechaStr}')" class="min-w-[80px] p-2.5 sm:p-3 rounded-2xl border text-center transition-all flex flex-col items-center justify-center shrink-0 ${esActivo ? 'bg-green-500 text-slate-950 font-black border-green-400 shadow-lg scale-105' : 'bg-slate-950/80 border-white/10 text-slate-300 hover:border-green-500/40'}">
+                        <span class="text-[11px] uppercase tracking-wider">${nombreDia}</span>
+                        <span class="text-xs sm:text-sm font-black mt-0.5">${mesDia}</span>
+                    </button>
+                `;
+            }
+            carrusel.innerHTML = html;
+        }
+
+        function cambiarFecha(nuevaFecha) {
+            fechaSeleccionada = nuevaFecha;
+            horariosSeleccionadosParaBorrar.clear();
+            actualizarBarraFlotante();
+            const picker = document.getElementById('datePicker');
+            if(picker) picker.value = nuevaFecha;
+            renderizarCarruselDias();
+            renderizarTurnos();
+        }
+
+        function cambiarFechaManual(nuevaFecha) {
+            if(!nuevaFecha) return;
+            fechaSeleccionada = nuevaFecha;
+            horariosSeleccionadosParaBorrar.clear();
+            actualizarBarraFlotante();
+            renderizarCarruselDias();
+            renderizarTurnos();
+        }
+
+        function toggleModoJefe() {
+            if(!esModoJefe) {
+                const pin = prompt("Ingresá el PIN de Jefe de Cancha (Por defecto: 1234):");
+                if(pin === PIN_JEFE) {
+                    esModoJefe = true;
+                    document.getElementById('txtModoJefe').innerText = "Jefe (Activo)";
+                    document.getElementById('btnModoJefe').className = "flex items-center gap-1.5 bg-amber-500 text-slate-950 px-3.5 py-2.5 rounded-xl transition-all font-black text-xs shadow-lg shadow-amber-500/20";
+                    document.getElementById('bannerAdmin').classList.remove('hidden');
+                } else if(pin !== null) {
+                    alert("PIN incorrecto. Probá con 1234.");
+                }
+            } else {
+                esModoJefe = false;
+                modoSeleccionActivo = false;
+                horariosSeleccionadosParaBorrar.clear();
+                document.getElementById('barraBorradoMasivo').classList.add('hidden');
+                document.getElementById('txtModoJefe').innerText = "Modo Jefe";
+                document.getElementById('btnModoJefe').className = "flex items-center gap-1.5 bg-slate-900 border border-amber-500/40 hover:border-amber-400 text-amber-400 px-3.5 py-2.5 rounded-xl transition-all font-bold text-xs";
+                document.getElementById('bannerAdmin').classList.add('hidden');
+            }
+            renderizarTurnos();
+        }
+
+        // =========================================================================
+        // DIFUSIÓN MASIVA AUTOMÁTICA CONECTADA AL SERVIDOR DE NODE.JS LOCAL
+        // =========================================================================
+        function abrirModalDifusionMasiva() {
+            const contactos = obtenerTodosLosContactosUnicos();
+            const contenedor = document.getElementById('listaContactosDifusion');
+
+            if (contactos.length === 0) {
+                contenedor.innerHTML = `<div class="text-center py-6 text-slate-400 text-xs font-semibold">No hay teléfonos guardados en el sistema todavía.</div>`;
+            } else {
+                let html = `<div class="text-[11px] text-slate-300 font-bold mb-1">Base de clientes cargados (${contactos.length} contactos):</div>`;
+                contactos.forEach((c) => {
+                    html += `
+                        <div class="flex items-center justify-between bg-slate-950/90 border border-white/10 px-3.5 py-2 rounded-xl">
+                            <span class="text-xs font-black text-white">${c.nombre}</span>
+                            <span class="text-[11px] text-emerald-400 font-mono">📱 ${c.telefonoOriginal}</span>
+                        </div>
+                    `;
+                });
+                contenedor.innerHTML = html;
+            }
+
+            if (window.lucide) lucide.createIcons();
+            document.getElementById('modalDifusionMasiva').classList.remove('hidden');
+        }
+
+        function cerrarModalDifusionMasiva() {
+            document.getElementById('modalDifusionMasiva').classList.add('hidden');
+        }
+
+        async function enviarATodosEnCascada() {
+            const contactosUnicos = obtenerTodosLosContactosUnicos();
+
+            if (contactosUnicos.length === 0) {
+                alert("No hay teléfonos guardados en el sistema todavía. Cargá al menos una reserva o seña.");
+                return;
+            }
+
+            const numerosParaEnviar = contactosUnicos.map(c => c.telefono);
+            const mensajeTexto = document.getElementById('textoDifusionMasiva')?.value || 
+                                 "Hola, buenas tardes! Informamos que la Cancha Fútbol 5 N° 1 quedó desocupada hoy a las 14:00 hs. ¿Quién se la queda? ⚽🔥";
+
+            if (!confirm(`¿Estás seguro de enviar este aviso masivo a ${numerosParaEnviar.length} clientes a través del servidor local?`)) {
+                return;
+            }
+
+            try {
+                // Petición directa al servidor local de Node.js en la PC
+                const respuesta = await fetch('/enviar-masivo', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        numeros: numerosParaEnviar,
+                        mensaje: mensajeTexto
+                    })
+                });
+
+                const resultado = await respuesta.json();
+
+                if (respuesta.ok) {
+                    alert(`¡Éxito total! Se enviaron ${resultado.enviados || numerosParaEnviar.length} mensajes automáticos por WhatsApp en segundo plano.`);
+                    cerrarModalDifusionMasiva();
+                } else {
+                    alert(`Hubo un error en el servidor: ${resultado.error || 'Desconocido'}`);
+                }
+            } catch (error) {
+                console.error("Error de conexión con el servidor local:", error);
+                alert("Error: Asegurate de que el servidor de Node.js esté encendido en la terminal de la PC (node index.js).");
+            }
+        }
+
+        function toggleModoSeleccion() {
+            modoSeleccionActivo = !modoSeleccionActivo;
+            const btn = document.getElementById('txtModoSeleccion');
+            if(modoSeleccionActivo) {
+                btn.innerText = "Cancelar Selección";
+                document.getElementById('btnModoSeleccion').className = "bg-red-500 text-white px-3 py-1 rounded-lg text-xs font-bold transition-colors flex items-center gap-1";
+            } else {
+                btn.innerText = "Borrado Múltiple";
+                document.getElementById('btnModoSeleccion').className = "bg-slate-950 text-amber-400 border border-amber-400 px-3 py-1 rounded-lg text-xs hover:bg-slate-900 transition-colors flex items-center gap-1";
+                horariosSeleccionadosParaBorrar.clear();
+                document.getElementById('barraBorradoMasivo').classList.add('hidden');
+            }
+            renderizarTurnos();
+        }
+
+        function toggleSeleccionHora(canchaId, horaId) {
+            const claveUnica = `${canchaId}_${horaId}`;
+            if(horariosSeleccionadosParaBorrar.has(claveUnica)) {
+                horariosSeleccionadosParaBorrar.delete(claveUnica);
+            } else {
+                horariosSeleccionadosParaBorrar.add(claveUnica);
+            }
+            actualizarBarraFlotante();
+            renderizarTurnos();
+        }
+
+        function actualizarBarraFlotante() {
+            const barra = document.getElementById('barraBorradoMasivo');
+            const txt = document.getElementById('txtContadorSeleccion');
+            const cantidad = horariosSeleccionadosParaBorrar.size;
+
+            if(cantidad > 0) {
+                barra.classList.remove('hidden');
+                txt.innerText = `${cantidad} seleccionado${cantidad > 1 ? 's' : ''}`;
+            } else {
+                barra.classList.add('hidden');
+            }
+        }
+
+        function ejecutarBorradoMasivo() {
+            if(horariosSeleccionadosParaBorrar.size === 0) return;
+            if(!confirm(`¿Eliminar los ${horariosSeleccionadosParaBorrar.size} horarios seleccionados para el ${fechaSeleccionada}?`)) return;
+
+            const storageData = obtenerDatosStorage();
+            const canchasAfectadas = {};
+            horariosSeleccionadosParaBorrar.forEach(clave => {
+                const lastIdx = clave.lastIndexOf('_');
+                const canchaId = clave.substring(0, lastIdx);
+                const horaId = clave.substring(lastIdx + 1);
+                if(!canchasAfectadas[canchaId]) canchasAfectadas[canchaId] = [];
+                canchasAfectadas[canchaId].push(horaId);
+            });
+
+            Object.keys(canchasAfectadas).forEach(canchaId => {
+                const keyHorarios = `horarios_${fechaSeleccionada}_${canchaId}`;
+                let horariosCancha = storageData[keyHorarios] || JSON.parse(JSON.stringify(horariosDefault));
+                const idsABorrar = canchasAfectadas[canchaId];
+                
+                horariosCancha = horariosCancha.filter(h => !idsABorrar.includes(h.id));
+                storageData[keyHorarios] = horariosCancha;
+            });
+
+            guardarDatosStorage(storageData);
+            horariosSeleccionadosParaBorrar.clear();
+            modoSeleccionActivo = false;
+            document.getElementById('barraBorradoMasivo').classList.add('hidden');
+            document.getElementById('txtModoSeleccion').innerText = "Borrado Múltiple";
+            document.getElementById('btnModoSeleccion').className = "bg-slate-950 text-amber-400 border border-amber-400 px-3 py-1 rounded-lg text-xs hover:bg-slate-900 transition-colors flex items-center gap-1";
+            
+            renderizarTurnos();
+            alert("¡Horarios eliminados con éxito!");
+        }
+
+        function abrirModalReglaSemanal() {
+            document.getElementById('modalReglaSemana').classList.remove('hidden');
+        }
+
+        function cerrarModalReglaSemanal() {
+            document.getElementById('modalReglaSemana').classList.add('hidden');
+        }
+
+        function ejecutarReglaSemanal() {
+            const diaSemanaSeleccionado = parseInt(document.getElementById('selectDiaSemana').value);
+            const accion = document.getElementById('selectAccionSemana').value;
+            const horaTexto = document.getElementById('inputHoraSemana').value.trim();
+
+            if(!horaTexto || !horaTexto.includes(':')) {
+                alert("Ingresá una hora válida (Ej: 23:00).");
+                return;
+            }
+
+            const horaId = horaTexto.replace(':', '');
+            const storageData = obtenerDatosStorage();
+            let countModificados = 0;
+
+            const hoy = new Date();
+            for(let i = 0; i < 30; i++) {
+                const fechaIter = new Date(hoy);
+                fechaIter.setDate(hoy.getDate() + i);
+
+                if(fechaIter.getDay() === diaSemanaSeleccionado) {
+                    const yyyy = fechaIter.getFullYear();
+                    const mm = String(fechaIter.getMonth() + 1).padStart(2, '0');
+                    const dd = String(fechaIter.getDate()).padStart(2, '0');
+                    const fechaStr = `${yyyy}-${mm}-${dd}`;
+
+                    LISTA_CANCHAS.forEach(c => {
+                        const canchaId = c.id;
+                        const keyHorarios = `horarios_${fechaStr}_${canchaId}`;
+                        let horariosCancha = storageData[keyHorarios] || JSON.parse(JSON.stringify(horariosDefault));
+
+                        if(accion === 'agregar') {
+                            if(!horariosCancha.some(h => h.id === horaId)) {
+                                horariosCancha.push({ id: horaId, hora: horaTexto, precio: "$20.000" });
+                                horariosCancha.sort((a, b) => a.id.localeCompare(b.id));
+                                storageData[keyHorarios] = horariosCancha;
+                                countModificados++;
+                            }
+                        } else if(accion === 'eliminar') {
+                            const filtrados = horariosCancha.filter(h => h.id !== horaId);
+                            if(filtrados.length !== horariosCancha.length) {
+                                storageData[keyHorarios] = filtrados;
+                                countModificados++;
+                            }
+                        }
+                    });
+                }
+            }
+
+            guardarDatosStorage(storageData);
+            cerrarModalReglaSemanal();
+            renderizarTurnos();
+            alert(`¡Regla aplicada! Se actualizaron ${countModificados} registros.`);
+        }
+
+        function filtrarCancha(categoria) {
+            filtroCanchaActual = categoria;
+            ['todas', 'f5', 'f7', 'f8'].forEach(id => {
+                const btn = document.getElementById(`btn-${id}`);
+                if(btn) {
+                    btn.className = "px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider bg-slate-900 text-slate-300 border border-white/10 whitespace-nowrap";
+                }
+            });
+            
+            const btnActivo = document.getElementById(`btn-${categoria === 'TODAS' ? 'todas' : categoria.toLowerCase()}`);
+            if(btnActivo) {
+                btnActivo.className = "px-4 py-2 rounded-xl font-black text-xs uppercase tracking-wider bg-green-500 text-slate-950 shadow-md whitespace-nowrap";
+            }
+            renderizarTurnos();
+        }
+
+        function renderizarTurnos() {
+            const contenedor = document.getElementById('contenedorCanchas');
+            if(!contenedor) return;
+
+            const storageData = obtenerDatosStorage();
+
+            let html = '';
+            LISTA_CANCHAS.forEach((cancha) => {
+                if(filtroCanchaActual !== 'TODAS' && filtroCanchaActual !== cancha.categoria) return;
+
+                const keyHorarios = `horarios_${fechaSeleccionada}_${cancha.id}`;
+                let horariosCancha = storageData[keyHorarios];
+                if (!horariosCancha) {
+                    horariosCancha = JSON.parse(JSON.stringify(horariosDefault));
+                }
+
+                html += `
+                    <div class="glass-card-interactive rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4">
+                        <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between border-b border-white/10 pb-3 gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-3 h-3 rounded-full bg-green-400 shadow-sm shadow-green-400"></div>
+                                <div>
+                                    <h3 class="font-black text-base sm:text-lg text-white tracking-tight">${cancha.nombre}</h3>
+                                    <p class="text-[11px] text-slate-400">${cancha.desc}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-end">
+                                <span class="text-[10px] font-black px-2.5 py-1 rounded-full bg-slate-950 text-green-400 border border-green-500/30">
+                                    ${fechaSeleccionada}
+                                </span>
+                                ${esModoJefe ? `<button onclick="agregarHoraPrompt('${cancha.id}', '${cancha.nombre}')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-[11px] px-2.5 py-1.5 rounded-xl shadow transition-all flex items-center gap-1"><i data-lucide="plus" class="w-3.5 h-3.5"></i> Hora</button>` : ''}
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
+                `;
+
+                horariosCancha.forEach((h) => {
+                    const keyStorage = `${fechaSeleccionada}_${cancha.id}_${h.id}`;
+                    const customSlot = storageData[keyStorage] || {};
+                    const estado = customSlot.estado || 'libre';
+                    const precio = customSlot.precio || h.precio;
+                    const claveUnica = `${cancha.id}_${h.id}`;
+                    const estaSeleccionadoParaBorrar = horariosSeleccionadosParaBorrar.has(claveUnica);
+
+                    if(esModoJefe && modoSeleccionActivo) {
+                        let claseSeleccion = estaSeleccionadoParaBorrar ? 
+                            "bg-red-600 border-red-400 text-white shadow-lg scale-95 ring-2 ring-red-400" : 
+                            "bg-slate-900/80 border-slate-700 text-slate-400";
+                        
+                        html += `
+                            <button onclick="toggleSeleccionHora('${cancha.id}', '${h.id}')" class="${claseSeleccion} border font-black rounded-xl py-2.5 px-1.5 transition-all text-center flex flex-col items-center justify-center cursor-pointer">
+                                <span class="block text-xs font-black">${h.hora}</span>
+                                <span class="mt-1 inline-flex items-center gap-1 text-[8px] uppercase px-2 py-0.5 rounded-full ${estaSeleccionadoParaBorrar ? 'bg-black text-red-300 font-bold' : 'bg-red-500/20 text-red-400'}">
+                                    <i data-lucide="trash-2" class="w-2.5 h-2.5"></i> ${estaSeleccionadoParaBorrar ? 'Sel.' : 'Borrar'}
+                                </span>
+                            </button>
+                        `;
+                    } else if(esModoJefe) {
+                        let bgBorder = "bg-green-500/20 border-green-500/50 text-green-300";
+                        if(estado === 'senado') bgBorder = "bg-amber-500/20 border-amber-500/50 text-amber-300";
+                        if(estado === 'ocupado') bgBorder = "bg-red-500/20 border-red-500/50 text-red-300";
+
+                        html += `
+                            <button onclick="abrirModalAdmin('${cancha.id}', '${cancha.nombre}', '${h.id}', '${h.hora}', '${precio}', '${estado}')" class="${bgBorder} border font-black rounded-xl py-2.5 px-1.5 transition-all text-center relative group">
+                                <span class="block text-xs font-black">${h.hora}</span>
+                                <span class="block text-[9px] opacity-90 mt-0.5">${precio}</span>
+                                <span class="mt-1 inline-block text-[8px] uppercase px-1.5 py-0.2 rounded font-black bg-slate-950">${estado}</span>
+                            </button>
+                        `;
+                    } else {
+                        if(estado === 'libre') {
+                            html += `
+                                <button onclick="abrirModalCliente('${cancha.id}', '${cancha.nombre}', '${h.id}', '${h.hora}', '${precio}')" class="group bg-gradient-to-b from-green-500/20 to-green-500/5 border border-green-500/40 hover:border-green-400 hover:from-green-500 hover:to-emerald-500 text-green-300 hover:text-slate-950 font-black rounded-xl py-2.5 px-1.5 transition-all text-center shadow-md">
+                                    <span class="block text-xs font-black">${h.hora}</span>
+                                    <span class="block text-[9px] font-bold opacity-80 mt-0.5 group-hover:opacity-100">${precio}</span>
+                                    <span class="mt-1 inline-block text-[8px] bg-green-500/20 group-hover:bg-slate-950 px-1.5 py-0.2 rounded text-green-400 group-hover:text-green-300">LIBRE</span>
+                                </button>
+                            `;
+                        } else if(estado === 'senado') {
+                            html += `
+                                <button onclick="abrirModalCliente('${cancha.id}', '${cancha.nombre}', '${h.id}', '${h.hora}', '${precio}')" class="bg-amber-500/10 border border-amber-500/30 text-amber-300 font-black rounded-xl py-2.5 px-1.5 transition-all text-center">
+                                    <span class="block text-xs font-black">${h.hora}</span>
+                                    <span class="block text-[9px] opacity-80 mt-0.5">${precio}</span>
+                                    <span class="mt-1 inline-block text-[8px] bg-amber-500/20 px-1.5 py-0.2 rounded text-amber-400">SEÑADO</span>
+                                </button>
+                            `;
+                        } else {
+                            html += `
+                                <button disabled class="bg-slate-950/80 border border-white/5 text-slate-600 rounded-xl py-2.5 px-1.5 text-xs font-bold cursor-not-allowed text-center opacity-50">
+                                    <span class="block text-xs font-black">${h.hora}</span>
+                                    <span class="block text-[9px] opacity-60 mt-0.5">Ocupado</span>
+                                    <span class="mt-1 inline-block text-[8px] bg-red-500/10 px-1.5 py-0.2 rounded text-red-400">OCUPADO</span>
+                                </button>
+                            `;
+                        }
+                    }
+                });
+
+                html += `</div></div>`;
+            });
+
+            contenedor.innerHTML = html;
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function seleccionarOpcionPago(opcion) {
+            tipoPagoSeleccionado = opcion;
+            const btnSena = document.getElementById('btnOpSena');
+            const btnDirecto = document.getElementById('btnOpDirecto');
+            const bloquePago = document.getElementById('bloquePagoSena');
+
+            if(opcion === 'SENA') {
+                btnSena.className = "p-3 rounded-2xl border border-green-500/50 bg-green-500/10 text-left hover:bg-green-500/20 transition-all cursor-pointer ring-2 ring-green-500/50";
+                btnDirecto.className = "p-3 rounded-2xl border border-white/10 bg-slate-900 text-left hover:bg-slate-800 transition-all cursor-pointer opacity-70";
+                bloquePago.classList.remove('hidden');
+            } else {
+                btnDirecto.className = "p-3 rounded-2xl border border-green-500/50 bg-green-500/10 text-left hover:bg-green-500/20 transition-all cursor-pointer ring-2 ring-green-500/50";
+                btnSena.className = "p-3 rounded-2xl border border-white/10 bg-slate-900 text-left hover:bg-slate-800 transition-all cursor-pointer opacity-70";
+                bloquePago.classList.add('hidden');
+            }
+        }
+
+        function copiarAlias() {
+            const alias = document.getElementById('aliasCBU').innerText;
+            const aux = document.createElement("input");
+            aux.setAttribute("value", alias);
+            document.body.appendChild(aux);
+            aux.select();
+            document.execCommand("copy");
+            document.body.removeChild(aux);
+
+            const txtCopiar = document.getElementById('txtCopiar');
+            txtCopiar.innerText = "¡Copiado!";
+            setTimeout(() => { txtCopiar.innerText = "Copiar"; }, 2000);
+        }
+
+        function abrirModalCliente(canchaId, canchaNombre, horaId, horaText, precio) {
+            turnoSeleccionado = { canchaId, canchaNombre, horaId, horaText, precio };
+            document.getElementById('vistaModalCliente').classList.remove('hidden');
+            document.getElementById('vistaModalAdmin').classList.add('hidden');
+
+            document.getElementById('modalTitulo').innerText = `${canchaNombre} - ${horaText} hs`;
+            document.getElementById('modalDetalle').innerText = `Fecha: ${fechaSeleccionada} | Valor Total: ${precio}. Se solicita seña de $5.000 para reservar.`;
+            
+            seleccionarOpcionPago('SENA');
+            document.getElementById('modalReserva').classList.remove('hidden');
+        }
+
+        function abrirModalAdmin(canchaId, canchaNombre, horaId, horaText, precio, estado) {
+            const storageData = obtenerDatosStorage();
+            const keyStorage = `${fechaSeleccionada}_${canchaId}_${horaId}`;
+            const customSlot = storageData[keyStorage] || {};
+
+            turnoSeleccionado = { canchaId, canchaNombre, horaId, horaText, precio, estado };
+            document.getElementById('vistaModalCliente').classList.add('hidden');
+            document.getElementById('vistaModalAdmin').classList.remove('hidden');
+
+            document.getElementById('modalAdminTitulo').innerText = `Modificar: ${canchaNombre} (${horaText})`;
+            document.getElementById('modalAdminDetalle').innerText = `Fecha: ${fechaSeleccionada}.`;
+
+            document.getElementById('selectEstadoAdmin').value = estado;
+            document.getElementById('nombreAdmin').value = customSlot.clienteNombre || '';
+            document.getElementById('telefonoAdmin').value = customSlot.clienteTelefono || '';
+            document.getElementById('precioAdmin').value = precio;
+
+            document.getElementById('modalReserva').classList.remove('hidden');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalReserva').classList.add('hidden');
+        }
+
+        function confirmarReservaWA() {
+            const nombre = document.getElementById('nombreCliente').value.trim();
+            const telefono = document.getElementById('telefonoCliente').value.trim();
+            const medioPago = document.getElementById('medioPagoCliente').value;
+
+            if(!nombre) {
+                alert("Por favor ingresá tu Nombre Completo.");
+                return;
+            }
+            if(!telefono || telefono.length < 7) {
+                alert("Por favor ingresá un número de teléfono / celular válido.");
+                return;
+            }
+
+            const storageData = obtenerDatosStorage();
+            const keyStorage = `${fechaSeleccionada}_${turnoSeleccionado.canchaId}_${turnoSeleccionado.horaId}`;
+            
+            storageData[keyStorage] = {
+                estado: "senado",
+                precio: turnoSeleccionado.precio,
+                clienteNombre: nombre,
+                clienteTelefono: telefono
+            };
+            guardarDatosStorage(storageData);
+
+            const listaSenas = obtenerHistorialSenas();
+            listaSenas.unshift({
+                id: Date.now(),
+                nombre: nombre,
+                telefono: telefono,
+                cancha: turnoSeleccionado.canchaNombre,
+                fecha: fechaSeleccionada,
+                hora: turnoSeleccionado.horaText,
+                montoSena: tipoPagoSeleccionado === 'SENA' ? "$5.000" : "A coordinar",
+                medioPago: tipoPagoSeleccionado === 'SENA' ? medioPago : "WhatsApp",
+                tipo: tipoPagoSeleccionado
+            });
+            guardarHistorialSenas(listaSenas);
+
+            let textoSeña = "";
+            if(tipoPagoSeleccionado === 'SENA') {
+                textoSeña = `💳 *Seña Abonada:* $5.000 ARS vía ${medioPago}\n📌 *Alias CBU:* MEGA.ESTADIUM.MP`;
+            } else {
+                textoSeña = `💬 *Modo:* A coordinar reserva directamente por WhatsApp`;
+            }
+
+            const mensaje = encodeURIComponent(
+                `Hola Mega Estadium! Registro una reserva:\n\n` +
+                `👤 *Cliente:* ${nombre}\n` +
+                `📱 *Teléfono:* ${telefono}\n` +
+                `⚽ *Cancha:* ${turnoSeleccionado.canchaNombre}\n` +
+                `📅 *Fecha:* ${fechaSeleccionada}\n` +
+                `⏰ *Hora:* ${turnoSeleccionado.horaText} hs\n` +
+                `💰 *Valor Turno:* ${turnoSeleccionado.precio}\n` +
+                `${textoSeña}\n\n` +
+                `Adjunto comprobante o quedo a la espera de confirmación. ¡Muchas gracias!`
+            );
+
+            window.open(`https://wa.me/${WHATSAPP_NUM}?text=${mensaje}`, '_blank');
+            cerrarModal();
+            renderizarTurnos();
+        }
+
+        function abrirModalRecordatoriosWA() {
+            const storageData = obtenerDatosStorage();
+            let reservasHoy = [];
+
+            LISTA_CANCHAS.forEach(cancha => {
+                const keyHorarios = `horarios_${fechaSeleccionada}_${cancha.id}`;
+                let horariosCancha = storageData[keyHorarios] || JSON.parse(JSON.stringify(horariosDefault));
+
+                horariosCancha.forEach(h => {
+                    const keyStorage = `${fechaSeleccionada}_${cancha.id}_${h.id}`;
+                    const customSlot = storageData[keyStorage] || {};
+                    if (customSlot.estado === 'senado' || customSlot.estado === 'ocupado') {
+                        reservasHoy.push({
+                            canchaId: cancha.id,
+                            canchaNombre: cancha.nombre,
+                            horaId: h.id,
+                            horaText: h.hora,
+                            estado: customSlot.estado,
+                            nombre: customSlot.clienteNombre || 'Cliente Turno',
+                            telefono: customSlot.clienteTelefono || ''
+                        });
+                    }
+                });
+            });
+
+            const contenedor = document.getElementById('contenedorRecordatoriosWA');
+            if (reservasHoy.length === 0) {
+                contenedor.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs font-semibold">No hay turnos señados u ocupados para enviar recordatorio hoy (${fechaSeleccionada}).</div>`;
+            } else {
+                let html = `<div class="text-xs text-slate-300 font-bold mb-2">Turnos reservados para hoy (${fechaSeleccionada}):</div>`;
+                reservasHoy.forEach((item, index) => {
+                    html += `
+                        <div class="glass-card-interactive p-4 rounded-2xl space-y-2 border border-white/10">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-black text-white">⚽ ${item.canchaNombre} - ⏰ ${item.horaText} hs</span>
+                                <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded-full ${item.estado === 'senado' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'bg-red-500/20 text-red-300 border border-red-500/30'}">${item.estado}</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <input type="text" id="recNombre_${index}" value="${item.nombre}" placeholder="Nombre del cliente" class="bg-slate-950 border border-white/10 text-white px-3 py-1.5 rounded-xl text-xs font-semibold">
+                                <input type="tel" id="recTel_${index}" value="${item.telefono}" placeholder="Teléfono de WhatsApp" class="bg-slate-950 border border-white/10 text-white px-3 py-1.5 rounded-xl text-xs font-semibold">
+                            </div>
+                            <div class="pt-1 flex justify-end">
+                                <button onclick="enviarRecordatorioWhatsApp('${item.canchaNombre}', '${item.horaText}', ${index})" class="bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-400 text-slate-950 font-black text-xs px-4 py-2 rounded-xl uppercase tracking-wider flex items-center gap-1.5 shadow-md">
+                                    <i data-lucide="send" class="w-3.5 h-3.5"></i> 📲 Enviar Recordatorio
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                contenedor.innerHTML = html;
+            }
+
+            if (window.lucide) lucide.createIcons();
+            document.getElementById('modalRecordatoriosWA').classList.remove('hidden');
+        }
+
+        function enviarRecordatorioWhatsApp(canchaNombre, horaText, index) {
+            const nombre = document.getElementById(`recNombre_${index}`).value.trim() || "Cliente";
+            const telefono = document.getElementById(`recTel_${index}`).value.trim();
+
+            if (!telefono) {
+                alert("Por favor ingresá o verificá el número de teléfono.");
+                return;
+            }
+
+            let numLimpio = telefono.replace(/\D/g, '');
+            if (!numLimpio.startsWith('54')) {
+                numLimpio = '54' + numLimpio;
+            }
+
+            const mensaje = encodeURIComponent(
+                `¡Hola ${nombre}! ⚽🔥 Te recordamos desde Mega Estadium que hoy (${fechaSeleccionada}) tenés reservada la ${canchaNombre} a las ${horaText} hs. ¡Te esperamos en Servando Bayo 2480! 🏟️`
+            );
+
+            window.open(`https://wa.me/${numLimpio}?text=${mensaje}`, '_blank');
+        }
+
+        function cerrarModalRecordatoriosWA() {
+            document.getElementById('modalRecordatoriosWA').classList.add('hidden');
+        }
+
+        function abrirModalListaSenas() {
+            const lista = obtenerHistorialSenas();
+            const contenedor = document.getElementById('contenedorTablaSenas');
+            
+            const telefonosVistos = new Set();
+            const listaUnica = [];
+
+            lista.forEach(item => {
+                const telLimpio = (item.telefono || '').replace(/\D/g, '');
+                if (telLimpio && !telefonosVistos.has(telLimpio)) {
+                    telefonosVistos.add(telLimpio);
+                    listaUnica.push(item);
+                }
+            });
+            
+            if(listaUnica.length === 0) {
+                contenedor.innerHTML = `<div class="text-center py-8 text-slate-400 text-xs font-semibold">No hay registro de señas o teléfonos guardados aún.</div>`;
+            } else {
+                let html = '';
+                listaUnica.forEach(item => {
+                    let telLimpioWpp = item.telefono.replace(/\D/g,'');
+                    if(!telLimpioWpp.startsWith('54')) telLimpioWpp = '54' + telLimpioWpp;
+
+                    html += `
+                        <div class="glass-card-interactive p-3.5 rounded-2xl flex flex-col sm:flex-row justify-between sm:items-center gap-2 border border-white/10">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-black text-white">${item.nombre}</span>
+                                    <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${item.tipo === 'SENA' ? 'bg-green-500/20 text-green-300 border border-green-500/30' : 'bg-slate-800 text-slate-300'}">${item.montoSena}</span>
+                                </div>
+                                <div class="text-[11px] text-slate-300 flex items-center gap-3 flex-wrap">
+                                    <span>⚽ ${item.cancha}</span>
+                                    <span>📅 ${item.fecha} (${item.hora} hs)</span>
+                                    <span>💳 ${item.medioPago}</span>
+                                </div>
+                                <div class="text-[11px] text-emerald-400 font-mono font-bold flex items-center gap-1">
+                                    <i data-lucide="phone" class="w-3 h-3"></i> Tel: ${item.telefono}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 pt-2 sm:pt-0">
+                                <a href="https://wa.me/${telLimpioWpp}?text=Hola%20${encodeURIComponent(item.nombre)}!%20Te%20contactamos%20desde%20Mega%20Estadium%20por%20tu%20reserva." target="_blank" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-[10px] px-3 py-1.5 rounded-xl uppercase flex items-center gap-1 transition-all">
+                                    <i data-lucide="message-circle" class="w-3 h-3"></i> Contactar
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                });
+                contenedor.innerHTML = html;
+            }
+
+            if (window.lucide) lucide.createIcons();
+            document.getElementById('modalListaSenas').classList.remove('hidden');
+        }
+
+        function cerrarModalListaSenas() {
+            document.getElementById('modalListaSenas').classList.add('hidden');
+        }
+
+        function guardarCambioAdmin() {
+            const nuevoEstado = document.getElementById('selectEstadoAdmin').value;
+            const nuevoPrecio = document.getElementById('precioAdmin').value.trim();
+            const clienteNombre = document.getElementById('nombreAdmin').value.trim();
+            const clienteTelefono = document.getElementById('telefonoAdmin').value.trim();
+
+            const storageData = obtenerDatosStorage();
+            const keyStorage = `${fechaSeleccionada}_${turnoSeleccionado.canchaId}_${turnoSeleccionado.horaId}`;
+
+            storageData[keyStorage] = {
+                estado: nuevoEstado,
+                precio: nuevoPrecio || turnoSeleccionado.precio,
+                clienteNombre: clienteNombre,
+                clienteTelefono: clienteTelefono
+            };
+
+            guardarDatosStorage(storageData);
+
+            if (clienteTelefono && clienteTelefono.replace(/\D/g, '').length >= 7) {
+                const listaSenas = obtenerHistorialSenas();
+                listaSenas.unshift({
+                    id: Date.now(),
+                    nombre: clienteNombre || 'Cliente Turno',
+                    telefono: clienteTelefono,
+                    cancha: turnoSeleccionado.canchaNombre,
+                    fecha: fechaSeleccionada,
+                    hora: turnoSeleccionado.horaText,
+                    montoSena: nuevoEstado === 'senado' ? "$5.000" : "Manual",
+                    medioPago: "Admin",
+                    tipo: nuevoEstado === 'senado' ? 'SENA' : 'MANUAL'
+                });
+                guardarHistorialSenas(listaSenas);
+            }
+
+            cerrarModal();
+            renderizarTurnos();
+        }
+
+        function eliminarHoraAdmin() {
+            if(!confirm(`¿Eliminar horario ${turnoSeleccionado.horaText} de esta fecha?`)) return;
+
+            const storageData = obtenerDatosStorage();
+            const keyHorarios = `horarios_${fechaSeleccionada}_${turnoSeleccionado.canchaId}`;
+            
+            let horariosCancha = storageData[keyHorarios] || JSON.parse(JSON.stringify(horariosDefault));
+            horariosCancha = horariosCancha.filter(h => h.id !== turnoSeleccionado.horaId);
+            
+            storageData[keyHorarios] = horariosCancha;
+            guardarDatosStorage(storageData);
+            cerrarModal();
+            renderizarTurnos();
+        }
+
+        function agregarHoraPrompt(canchaId, canchaNombre) {
+            const nuevaHoraText = prompt("Ingresá la hora (Ej: 23:30 o 00:30):");
+            if(!nuevaHoraText) return;
+            const nuevoPrecioText = prompt("Precio:", "$20.000");
+            if(!nuevoPrecioText) return;
+
+            const storageData = obtenerDatosStorage();
+            const keyHorarios = `horarios_${fechaSeleccionada}_${canchaId}`;
+            
+            let horariosCancha = storageData[keyHorarios] || JSON.parse(JSON.stringify(horariosDefault));
+            const nuevoId = nuevaHoraText.replace(':', '');
+
+            if(horariosCancha.some(h => h.id === nuevoId || h.hora === nuevaHoraText)) {
+                alert("Ese horario ya existe.");
+                return;
+            }
+
+            horariosCancha.push({ id: nuevoId, hora: nuevaHoraText, precio: nuevoPrecioText });
+            horariosCancha.sort((a, b) => a.id.localeCompare(b.id));
+
+            storageData[keyHorarios] = horariosCancha;
+            guardarDatosStorage(storageData);
+            renderizarTurnos();
+        }
+
+        function agregarResena() {
+            const nombre = document.getElementById('nombreResena').value.trim();
+            const texto = document.getElementById('textoResena').value.trim();
+
+            if(!nombre || !texto) {
+                alert("Completá nombre y comentario.");
+                return;
+            }
+
+            const contenedor = document.getElementById('contenedorResenas');
+            const nuevaResena = document.createElement('div');
+            nuevaResena.className = "glass-card-interactive rounded-2xl p-4 space-y-2.5 flex flex-col justify-between";
+            nuevaResena.innerHTML = `
+                <p class="text-slate-300 text-xs italic">"${texto}"</p>
+                <div class="flex items-center gap-2.5 pt-2 border-t border-white/5">
+                    <div class="w-7 h-7 rounded-full bg-green-500/20 text-green-400 font-black flex items-center justify-center text-[11px]">${nombre.substring(0,2).toUpperCase()}</div>
+                    <div>
+                        <h4 class="text-[11px] font-bold text-white">${nombre}</h4>
+                        <span class="text-[9px] text-green-400">Cliente Verificado</span>
+                    </div>
+                </div>
+            `;
+            contenedor.prepend(nuevaResena);
+            document.getElementById('nombreResena').value = "";
+            document.getElementById('textoResena').value = "";
+            alert("¡Gracias por tu comentario!");
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (window.lucide) lucide.createIcons();
+            inicializarFechas();
+        });
+    </script>
+</body>
+</html>
