@@ -97,7 +97,7 @@ client.on('qr', (qr) => {
 client.on('ready', () => {
     whatsappReady = true;
     latestQr = null;
-    console.log('¡Servidor y WhatsApp de Mega Stadium conectados y listos!');
+    console.log('¡Servidor y WhatsApp de Mega Estadium conectados y listos!');
 });
 
 client.initialize();
@@ -105,7 +105,7 @@ client.initialize();
 // Ruta para escanear el QR como imagen limpia en el navegador
 app.get('/qr', async (req, res) => {
     if (whatsappReady) {
-        return res.send('<div style="font-family:sans-serif;text-align:center;margin-top:40px;"><h2>✅ WhatsApp de Mega Stadium ya está conectado y listo.</h2></div>');
+        return res.send('<div style="font-family:sans-serif;text-align:center;margin-top:40px;"><h2>✅ WhatsApp de Mega Estadium ya está conectado y listo.</h2></div>');
     }
     if (!latestQr) {
         return res.send('<div style="font-family:sans-serif;text-align:center;margin-top:40px;"><h3>⏳ Generando QR... Actualizá esta página en 5 segundos.</h3><script>setTimeout(() => location.reload(), 5000);</script></div>');
@@ -113,7 +113,7 @@ app.get('/qr', async (req, res) => {
     const imgDataUrl = await QRCodeImage.toDataURL(latestQr, { width: 320, margin: 2 });
     res.send(`
         <div style="font-family:sans-serif;text-align:center;margin-top:40px;">
-            <h2>Escaneá con WhatsApp - Mega Stadium</h2>
+            <h2>Escaneá con WhatsApp - Mega Estadium</h2>
             <img src="${imgDataUrl}" alt="QR WhatsApp" />
             <p>Si vence el QR, actualizá la página.</p>
         </div>
@@ -130,7 +130,7 @@ app.post('/enviar-masivo', async (req, res) => {
         return res.status(400).json({ error: "No hay contactos para enviar." });
     }
 
-    const mensaje = req.body.mensaje || `¡Hola! Hay una cancha libre a las ${horario || '14:00'} hs en Mega Stadium (${cancha || 'Cancha 1'}). Avisanos si la querés. ⚽🔥`;
+    const mensaje = req.body.mensaje || `¡Hola! Hay una cancha libre a las ${horario || '14:00'} hs en Mega Estadium (${cancha || 'Cancha 1'}). Avisanos si la querés. ⚽🔥`;
 
     console.log(`🚀 Disparando envío masivo a ${listaContactos.length} contactos...`);
     let enviados = 0;
