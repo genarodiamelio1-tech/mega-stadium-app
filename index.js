@@ -10,32 +10,64 @@ app.use(express.json());
 app.use(cors());
 
 const windowsChromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-const renderChromePath = '/opt/render/.cache/puppeteer/chrome/linux-146.0.7680.31/chrome-linux64/chrome';
+
+function findChromeInDir(rootDir) {
+    if (!rootDir || !fs.existsSync(rootDir)) return null;
+
+    const directCandidates = [
+        path.join(rootDir, 'chrome-linux64', 'chrome'),
+        path.join(rootDir, 'chrome', 'linux-146.0.7680.31', 'chrome-linux64', 'chrome')
+    ];
+
+    for (const candidate of directCandidates) {
+        if (fs.existsSync(candidate)) {
+            return candidate;
+        }
+    }
+
+    const entries = fs.readdirSync(rootDir, { withFileTypes: true });
+    for (const entry of entries) {
+        if (entry.isDirectory()) {
+            const fullPath = path.join(rootDir, entry.name);
+            const linuxChrome = path.join(fullPath, 'chrome-linux64', 'chrome');
+            if (fs.existsSync(linuxChrome)) {
+                return linuxChrome;
+            }
+            const nested = findChromeInDir(fullPath);
+            if (nested) {
+                return nested;
+            }
+        }
+    }
+
+    return null;
+}
 
 function getChromeExecutablePath() {
     if (fs.existsSync(windowsChromePath)) {
         return windowsChromePath;
     }
-    if (fs.existsSync(renderChromePath)) {
-        return renderChromePath;
-    }
-    const puppeteerChromeRoot = '/opt/render/.cache/puppeteer/chrome';
-    if (fs.existsSync(puppeteerChromeRoot)) {
-        const dirs = fs.readdirSync(puppeteerChromeRoot);
-        for (const dir of dirs) {
-            const candidate = path.join(puppeteerChromeRoot, dir, 'chrome-linux64', 'chrome');
-            if (fs.existsSync(candidate)) {
-                return candidate;
-            }
+
+    const searchRoots = [
+        path.join(__dirname, '.cache', 'puppeteer'),
+        path.join(process.cwd(), '.cache', 'puppeteer'),
+        '/opt/render/.cache/puppeteer'
+    ];
+
+    for (const root of searchRoots) {
+        const found = findChromeInDir(root);
+        if (found) {
+            return found;
         }
     }
+
     return undefined;
 }
 
 const chromeExecutablePath = getChromeExecutablePath();
 console.log('Ruta de Chrome detectada:', chromeExecutablePath || 'Por defecto de Puppeteer');
 
-// Cliente de WhatsApp (usa la sesión guardada para no pedir QR de nuevo)
+// Cliente de WhatsApp
 const client = new Client({
     authStrategy: new LocalAuth(),
     puppeteer: {
