@@ -1,5 +1,6 @@
 const { Client, LocalAuth } = require('whatsapp-web.js');
 const qrcode = require('qrcode-terminal');
+const QRCodeImage = require('qrcode');
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
@@ -67,6 +68,9 @@ function getChromeExecutablePath() {
 const chromeExecutablePath = getChromeExecutablePath();
 console.log('Ruta de Chrome detectada:', chromeExecutablePath || 'Por defecto de Puppeteer');
 
+let latestQr = null;
+let whatsappReady = false;
+
 // Cliente de WhatsApp
 const client = new Client({
     authStrategy: new LocalAuth(),
@@ -84,15 +88,37 @@ const client = new Client({
 });
 
 client.on('qr', (qr) => {
-    console.log('Escaneá este código QR con el WhatsApp de la cancha:\n');
+    latestQr = qr;
+    whatsappReady = false;
+    console.log('Nuevo QR generado. Abrí /qr en el navegador para escanearlo.');
     qrcode.generate(qr, { small: true });
 });
 
 client.on('ready', () => {
+    whatsappReady = true;
+    latestQr = null;
     console.log('¡Servidor y WhatsApp de Mega Stadium conectados y listos!');
 });
 
 client.initialize();
+
+// Ruta para escanear el QR como imagen limpia en el navegador
+app.get('/qr', async (req, res) => {
+    if (whatsappReady) {
+        return res.send('<div style="font-family:sans-serif;text-align:center;margin-top:40px;"><h2>✅ WhatsApp de Mega Stadium ya está conectado y listo.</h2></div>');
+    }
+    if (!latestQr) {
+        return res.send('<div style="font-family:sans-serif;text-align:center;margin-top:40px;"><h3>⏳ Generando QR... Actualizá esta página en 5 segundos.</h3><script>setTimeout(() => location.reload(), 5000);</script></div>');
+    }
+    const imgDataUrl = await QRCodeImage.toDataURL(latestQr, { width: 320, margin: 2 });
+    res.send(`
+        <div style="font-family:sans-serif;text-align:center;margin-top:40px;">
+            <h2>Escaneá con WhatsApp - Mega Stadium</h2>
+            <img src="${imgDataUrl}" alt="QR WhatsApp" />
+            <p>Si vence el QR, actualizá la página.</p>
+        </div>
+    `);
+});
 
 // Endpoint que recibe la orden desde el botón de tu página web
 app.post('/enviar-masivo', async (req, res) => {
