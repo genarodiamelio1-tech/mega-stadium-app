@@ -5,12 +5,10 @@ const cors = require('cors');
 const path = require('path');
 const fs = require('fs');
 
-
 const app = express();
 app.use(express.json());
 app.use(cors());
 
-// Cliente de WhatsApp local (usa la sesión guardada para no pedir QR de nuevo)
 const windowsChromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
 const renderChromePath = '/opt/render/.cache/puppeteer/chrome/linux-146.0.7680.31/chrome-linux64/chrome';
 
@@ -35,8 +33,9 @@ function getChromeExecutablePath() {
 }
 
 const chromeExecutablePath = getChromeExecutablePath();
+console.log('Ruta de Chrome detectada:', chromeExecutablePath || 'Por defecto de Puppeteer');
 
-// Cliente de WhatsApp local (usa la sesión guardada para no pedir QR de nuevo)
+// Cliente de WhatsApp (usa la sesión guardada para no pedir QR de nuevo)
 const client = new Client({
     authStrategy: new LocalAuth(),
     puppeteer: {
@@ -65,9 +64,8 @@ client.initialize();
 
 // Endpoint que recibe la orden desde el botón de tu página web
 app.post('/enviar-masivo', async (req, res) => {
-    // Se incluye 'numeros' para que reciba correctamente la lista enviada desde el modal web
-    const { cancha, horario, contactos, telefonos, numbers, lista, numeros } = req.body; 
-    
+    const { cancha, horario, contactos, telefonos, numbers, lista, numeros } = req.body;
+
     const listaContactos = numeros || contactos || telefonos || numbers || lista;
 
     if (!listaContactos || listaContactos.length === 0) {
